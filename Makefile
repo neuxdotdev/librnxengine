@@ -30,7 +30,7 @@ check:
 	$(CARGO) check
 doc:
 	@echo "==> Generating documentation..."
-	$(CARGO) doc --open
+	$(CARGO) doc --workspace --all-features --document-private-items --no-deps --open
 build-debug-verbose:
 	@echo "==> Building debug with verbose output..."
 	$(CARGO) build --verbose

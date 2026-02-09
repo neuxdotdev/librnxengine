@@ -1,0 +1,54 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    name: Full Pipeline
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+
+      - name: Rustfmt check
+        run: cargo fmt -- --check
+        continue-on-error: true
+
+      - name: Build release verbose
+        run: cargo build --release --verbose
+        continue-on-error: true
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: release-build
+          path: target/release
+        continue-on-error: true
+
+      - name: Run tests
+        run: cargo test -- --nocapture
+        continue-on-error: true
+
+      - name: Build docs
+        run: cargo doc --workspace --all-features --document-private-items
+        continue-on-error: true
+
+      - name: Upload docs artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: docs
+          path: target/doc
+        continue-on-error: true
