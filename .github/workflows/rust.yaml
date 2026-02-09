@@ -28,10 +28,12 @@ jobs:
         continue-on-error: true
 
       - name: Build release verbose
+        id: build-release
         run: cargo build --release --verbose
         continue-on-error: true
 
       - name: Upload release artifact
+        if: success() && steps.build-release.outcome == 'success' && (github.workspace + '/target/release')
         uses: actions/upload-artifact@v4
         with:
           name: release-build
@@ -43,10 +45,12 @@ jobs:
         continue-on-error: true
 
       - name: Build docs
+        id: build-docs
         run: cargo doc --workspace --all-features --document-private-items
         continue-on-error: true
 
       - name: Upload docs artifact
+        if: success() && steps.build-docs.outcome == 'success' && (github.workspace + '/target/doc')
         uses: actions/upload-artifact@v4
         with:
           name: docs
