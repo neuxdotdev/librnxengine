@@ -1,0 +1,18 @@
+pub mod activation;
+pub mod client;
+pub mod crypto;
+pub mod engine;
+pub mod error;
+pub mod hardware;
+pub mod license;
+pub mod validation;
+pub use crate::activation::{ActivationRequest, ActivationResponse};
+pub use crate::client::LicenseClient;
+pub use crate::crypto::KeyPair;
+pub use crate::engine::LicenseEngine;
+pub use crate::error::LicenseError;
+pub use crate::hardware::HardwareFingerprint;
+pub use crate::license::{License, LicenseFeatures, LicensePayload};
+pub use crate::validation::{LicenseValidator, ValidationResult};
+pub use chrono::{DateTime, Utc};
+pub use uuid::Uuid;
