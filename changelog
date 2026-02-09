@@ -1,0 +1,47 @@
+commit 335d583d7245e2b13054ef93d28363adc92ad820
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 01:12:23 2026 +0700
+
+    chore: updtae make and ci
+
+commit 1bd24971e852a3a1cd7421ec6b013c77d6ac77ac
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 01:02:29 2026 +0700
+
+    init ci
+
+commit 92e8050d50cbed599239ef674e906640cc5eaa1f
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 01:02:18 2026 +0700
+
+    docs: add docs
+
+commit 2f87e3904fcddae9a4a65fe0082c1b95ccdefb5b
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 00:42:31 2026 +0700
+
+    add license
+
+commit 0348ab32361e93264b6a25fe1e4f6a6dbd6f9336
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 00:42:17 2026 +0700
+
+    add mainfet file and utils
+
+commit ac699618a6fc22a727d2d2fe748ff9c01ad38625
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 00:42:04 2026 +0700
+
+    add gitignore
+
+commit b325031b22a624f1a323ec45074b6ebd20a8c856
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 00:41:53 2026 +0700
+
+    add core liabry
+
+commit 89382ca4dd1760931ff885d2d87c685579c58246
+Author: neuxdotdev <neuxdev1@gmail.com>
+Date:   Tue Feb 10 00:41:31 2026 +0700
+
+    add activation

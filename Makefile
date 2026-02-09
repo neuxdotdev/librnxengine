@@ -1,4 +1,5 @@
 CARGO := cargo
+GIT := git
 TARGET_DIR := target
 PACKAGE := librnxengine
 RUSTFLAGS := -C debuginfo=2
@@ -37,6 +38,9 @@ build-debug-verbose:
 build-release-verbose:
 	@echo "==> Building release with verbose output..."
 	$(CARGO) build --release --verbose
+chagelog:
+	@echo "==> Generating changelog..."
+	$(GIT) log > changelog
 help:
 	@echo "Usage: make [target]"
 	@echo ""

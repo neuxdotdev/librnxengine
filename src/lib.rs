@@ -1,4 +1,4 @@
-/// # Librnxlic - Comprehensive License Management System for Rust Applications
+/// # librnxengine - Comprehensive License Management System for Rust Applications
 ///
 /// A robust, production-ready library for implementing license management,
 /// activation, validation, and cryptographic signing in Rust applications.
@@ -18,7 +18,7 @@
 /// ## Quick Start
 ///
 /// ```rust
-/// use librnxlic::*;
+/// use librnxengine::*;
 /// use uuid::Uuid;
 /// use chrono::{Utc, Duration};
 ///
@@ -377,10 +377,10 @@
 ///
 /// ## Support
 ///
-/// - **Documentation**: [docs.rs/librnxlic](https://docs.rs/librnxlic)
-/// - **Issues**: [GitHub Issues](https://github.com/yourorg/librnxlic/issues)
-/// - **Discussions**: [GitHub Discussions](https://github.com/yourorg/librnxlic/discussions)
-/// - **Security Issues**: security@example.com
+/// - **Documentation**: [docs.rs/librnxengine](https://docs.rs/librnxengine)
+/// - **Issues**: [GitHub Issues](https://github.com/neuxdotdev/librnxengine/issues)
+/// - **Discussions**: [GitHub Discussions](https://github.com/neuxdotdev/librnxengine/discussions)
+/// - **Security Issues**: security@neuxdotdev.my.id
 ///
 /// ## Versioning
 ///
@@ -398,10 +398,10 @@
 ///
 /// ## See Also
 ///
-/// - [crates.io/crates/librnxlic](https://crates.io/crates/librnxlic)
-/// - [API Reference](https://docs.rs/librnxlic/latest/librnxlic/)
-/// - [Examples](https://github.com/yourorg/librnxlic/tree/main/examples)
-/// - [Changelog](https://github.com/yourorg/librnxlic/blob/main/CHANGELOG.md)
+/// - [crates.io/crates/librnxengine](https://crates.io/crates/librnxengine)
+/// - [API Reference](https://docs.rs/librnxengine/latest/librnxengine/)
+/// - [Examples](https://github.com/neuxdotdev/librnxengine/tree/main/examples)
+/// - [Changelog](https://github.com/neuxdotdev/librnxengine/blob/main/CHANGELOG.md)
 ///
 
 // ============================================================================
@@ -520,7 +520,7 @@ pub use uuid::Uuid;
 // Library-Level Configuration and Constants
 // ============================================================================
 
-/// Current version of the librnxlic library.
+/// Current version of the librnxengine library.
 ///
 /// Follows semantic versioning (MAJOR.MINOR.PATCH). This constant is used
 /// internally and can be used by dependents to check library version.
@@ -575,7 +575,7 @@ pub const DEFAULT_API_PATH_PREFIX: &str = "/api/v1/licenses";
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::engine::LicenseConfig;
+/// use librnxengine::engine::LicenseConfig;
 ///
 /// let config = strict_license_config();
 /// let engine = LicenseEngine::new(config);
@@ -601,7 +601,7 @@ pub fn strict_license_config() -> crate::engine::LicenseConfig {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::engine::LicenseConfig;
+/// use librnxengine::engine::LicenseConfig;
 ///
 /// let config = flexible_license_config();
 /// let engine = LicenseEngine::new(config);
@@ -630,7 +630,7 @@ pub fn flexible_license_config() -> crate::engine::LicenseConfig {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::engine::LicenseConfig;
+/// use librnxengine::engine::LicenseConfig;
 ///
 /// let config = development_license_config();
 /// let engine = LicenseEngine::new(config);
@@ -658,7 +658,7 @@ pub fn development_license_config() -> crate::engine::LicenseConfig {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::new_license_engine;
+/// use librnxengine::new_license_engine;
 ///
 /// let engine = new_license_engine();
 /// ```
@@ -678,7 +678,7 @@ pub fn new_license_engine() -> LicenseEngine {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::new_license_client;
+/// use librnxengine::new_license_client;
 ///
 /// let client = new_license_client("https://license.example.com");
 /// ```
@@ -696,7 +696,7 @@ pub fn new_license_client(base_url: &str) -> LicenseClient {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::generate_keypair;
+/// use librnxengine::generate_keypair;
 ///
 /// let keypair = generate_keypair()?;
 /// ```
@@ -719,7 +719,7 @@ pub fn generate_keypair() -> Result<KeyPair, LicenseError> {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::validate_license_format;
+/// use librnxengine::validate_license_format;
 ///
 /// let license_json = std::fs::read_to_string("license.json")?;
 /// validate_license_format(&license_json)?;
@@ -742,7 +742,7 @@ pub fn validate_license_format(license_json: &str) -> Result<(), LicenseError> {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::is_hardware_fingerprint_supported;
+/// use librnxengine::is_hardware_fingerprint_supported;
 ///
 /// if is_hardware_fingerprint_supported() {
 ///     println!("Hardware binding is available");
@@ -770,7 +770,7 @@ pub fn is_hardware_fingerprint_supported() -> bool {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::{LicenseStorage, License, LicenseError};
+/// use librnxengine::{LicenseStorage, License, LicenseError};
 ///
 /// struct EncryptedFileStorage {
 ///     path: std::path::PathBuf,
@@ -810,7 +810,7 @@ pub trait LicenseStorage {
 ///
 /// # Example
 /// ```rust
-/// use librnxlic::{LicenseValidationHook, License, ValidationResult};
+/// use librnxengine::{LicenseValidationHook, License, ValidationResult};
 ///
 /// struct UsageLimitHook {
 ///     max_usage_hours: u32,
