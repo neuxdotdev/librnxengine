@@ -20,19 +20,22 @@ jobs:
           toolchain: stable
           override: true
 
-      - name: Build docs
+      - name: Install cargo-make (optional, jika ingin pake make)
+        run: cargo install cargo-make
+
+      - name: Build documentation via Makefile
         id: build-docs
-        run: cargo doc --workspace --all-features --document-private-items
+        run: make doc
 
       - name: Upload docs artifact
-        if: success()
+        if: ${{ success() }}
         uses: actions/upload-artifact@v4
         with:
           name: rust-docs
           path: target/doc
 
       - name: Deploy to GitHub Pages
-        if: success() && steps.build-docs.outcome == 'success'
+        if: ${{ success() }}
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
