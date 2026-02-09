@@ -24,35 +24,33 @@ jobs:
           override: true
 
       - name: Rustfmt check
-        run: cargo fmt -- --check
+        run: make fmt
         continue-on-error: true
 
       - name: Build release verbose
         id: build-release
-        run: cargo build --release --verbose
+        run: make build-release-verbose
         continue-on-error: true
 
       - name: Upload release artifact
-        if: steps.build-release.outcome == 'success'
+        if: ${{ steps.build-release.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: release-build
           path: target/release
-        continue-on-error: true
 
-      - name: Run tests
-        run: cargo test -- --nocapture
+      - name: Run tests verbose
+        run: make test-verbose
         continue-on-error: true
 
       - name: Build docs
         id: build-docs
-        run: cargo doc --workspace --all-features --document-private-items
+        run: make doc
         continue-on-error: true
 
       - name: Upload docs artifact
-        if: steps.build-docs.outcome == 'success'
+        if: ${{ steps.build-docs.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: docs
           path: target/doc
-        continue-on-error: true
